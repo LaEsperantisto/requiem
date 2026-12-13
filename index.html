@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Requiem</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div id="app">
+    <canvas id="game"></canvas>
+    <div id="hud" class="hidden">
+      <div id="hpwrap"><div id="hpbar"></div><span id="hptext"></span></div>
+      <div id="slots"></div>
+      <div id="hint" class="hidden"></div>
+    </div>
+    <div id="vignette"></div>
+    <div id="toast" class="hidden"></div>
+
+    <div id="modal-intro" class="modal hidden">
+      <div class="panel">
+        <h1>REQUIEM</h1>
+        <div id="intro-text"></div>
+        <div class="btnrow">
+          <button id="btn-new" class="hidden">Begin</button>
+          <button id="btn-continue" class="hidden">Continue</button>
+        </div>
+        <div class="controls-help">
+          WASD move &middot; Click / J slam &middot; 1&nbsp;2&nbsp;3 abilities &middot; E interact &middot; Esc pause
+        </div>
+      </div>
+    </div>
+
+    <div id="modal-absorb" class="modal hidden">
+      <div class="panel">
+        <h2 id="absorb-title"></h2>
+        <p class="subtitle">Its essence offers — choose one:</p>
+        <div id="absorb-choices"></div>
+      </div>
+    </div>
+
+    <div id="modal-pause" class="modal hidden">
+      <div class="panel wide">
+        <h2 id="pause-title">Paused</h2>
+        <div class="tabs">
+          <button id="tab-abilities" class="tab active">Abilities</button>
+          <button id="tab-settings" class="tab">Settings</button>
+        </div>
+        <div id="pane-abilities">
+          <p class="subtitle">Click a slot to select it, then click a stored ability to swap it in.</p>
+          <div id="active-slots"></div>
+          <h3>Essence storage</h3>
+          <div id="storage-slots"></div>
+        </div>
+        <div id="pane-settings" class="hidden">
+          <h3>When the slime is destroyed…</h3>
+          <label class="opt"><input type="radio" name="deathmode" value="reclaim" /> <b>Reclaim</b> — you lose your absorbed abilities and must re-absorb them from the wasteland. They were stolen once; take them back.</label>
+          <label class="opt"><input type="radio" name="deathmode" value="checkpoint" /> <b>Checkpoint</b> — respawn at the last memory stone, keep everything.</label>
+          <h3>Audio</h3>
+          <label class="opt"><input type="checkbox" id="opt-mute" /> Mute</label>
+          <label class="opt">Volume <input type="range" id="opt-volume" min="0" max="100" /></label>
+        </div>
+        <div class="btnrow"><button id="btn-resume">Resume</button></div>
+      </div>
+    </div>
+
+    <div id="modal-ending" class="modal hidden">
+      <div class="panel">
+        <h1>REQUIEM</h1>
+        <div id="ending-text"></div>
+        <div class="btnrow"><button id="btn-restart">Begin again</button></div>
+      </div>
+    </div>
+
+    <div id="deathnotice" class="hidden"><span id="deathnotice-text"></span></div>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body { width: 100%; height: 100%; overflow: hidden; background: #0b0d0c; }
+
+#app { position: relative; width: 100%; height: 100%; }
+#app canvas { display: block; }
+
+.hidden { display: none !important; }
+
+/* ---------- HUD ---------- */
+#hud { position: absolute; inset: 0; pointer-events: none; font-family: Georgia, 'Times New Roman', serif; }
+
+#hpwrap {
+  position: absolute; top: 18px; left: 18px; width: 240px; height: 18px;
+  background: rgba(10, 12, 11, 0.75); border: 1px solid #5c665a; border-radius: 3px;
+}
+#hpbar { height: 100%; width: 100%; background: linear-gradient(#8fd07a, #5f9e4d); border-radius: 2px; transition: width 0.15s; }
+#hptext {
+  position: absolute; inset: 0; text-align: center; font-size: 12px; line-height: 18px;
+  color: #e8ecd8; text-shadow: 0 1px 2px #000;
+}
+
+#slots { position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%); display: flex; gap: 10px; }
+.slot {
+  position: relative; width: 64px; height: 64px; overflow: hidden;
+  background: rgba(10, 12, 11, 0.75); border: 1px solid #5c665a; border-radius: 6px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  font-family: Georgia, serif; color: #cfd6c2; text-align: center;
+}
+.slot .key { position: absolute; top: 2px; left: 5px; font-size: 10px; color: #8b947f; }
+.slot .aname { font-size: 10px; line-height: 1.15; padding: 2px 4px; }
+.slot .cdmask {
+  position: absolute; left: 0; bottom: 0; width: 100%; height: 0%;
+  background: rgba(0, 0, 0, 0.65); pointer-events: none;
+}
+.slot.empty .aname { color: #565f4e; }
+
+#hint {
+  position: absolute; bottom: 100px; left: 50%; transform: translateX(-50%);
+  font-family: Georgia, serif; font-size: 15px; color: #e8ecd8;
+  background: rgba(10, 12, 11, 0.8); border: 1px solid #5c665a; border-radius: 4px;
+  padding: 6px 14px; text-shadow: 0 1px 2px #000;
+}
+
+/* ---------- vignette & toast ---------- */
+#vignette {
+  position: absolute; inset: 0; pointer-events: none; opacity: 0;
+  background: radial-gradient(ellipse at center, transparent 55%, rgba(160, 30, 20, 0.55) 100%);
+  transition: opacity 0.4s;
+}
+#toast {
+  position: absolute; top: 70px; left: 50%; transform: translateX(-50%); max-width: 560px;
+  font-family: Georgia, serif; font-style: italic; font-size: 15px; color: #d8dcc8; text-align: center;
+  background: rgba(10, 12, 11, 0.8); border: 1px solid #4a5246; border-radius: 4px;
+  padding: 8px 16px; transition: opacity 0.6s;
+}
+
+/* ---------- modals ---------- */
+.modal {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  background: rgba(5, 7, 6, 0.72); font-family: Georgia, serif; color: #d8dcc8;
+}
+.panel {
+  background: #141815; border: 1px solid #4a5246; border-radius: 8px;
+  padding: 28px 34px; max-width: 560px; box-shadow: 0 8px 40px rgba(0, 0, 0, 0.6);
+}
+.panel.wide { max-width: 640px; width: 90vw; }
+.panel h1 { font-size: 34px; letter-spacing: 8px; color: #a8d8c8; margin-bottom: 16px; text-align: center; }
+.panel h2 { font-size: 20px; color: #a8d8c8; margin-bottom: 8px; }
+.panel h3 { font-size: 15px; color: #9aa68c; margin: 14px 0 6px; }
+.panel p, .panel .subtitle { font-size: 14px; line-height: 1.6; margin-bottom: 10px; }
+#intro-text p { margin-bottom: 12px; }
+.controls-help { margin-top: 18px; font-size: 12px; color: #77806c; text-align: center; }
+
+.btnrow { display: flex; gap: 12px; justify-content: center; margin-top: 18px; }
+button {
+  font-family: Georgia, serif; font-size: 15px; color: #d8dcc8; cursor: pointer;
+  background: #232b24; border: 1px solid #5c665a; border-radius: 5px; padding: 8px 22px;
+}
+button:hover { background: #2e3830; border-color: #8fae94; }
+
+/* absorption choices */
+#absorb-choices { margin-top: 6px; }
+.choice {
+  flex: 1; background: #1b211c; border: 1px solid #4a5246; border-radius: 6px;
+  padding: 14px; cursor: pointer; text-align: center;
+}
+.choice:hover { border-color: #a8d8c8; background: #222a23; }
+.choice .cname { font-size: 15px; margin-bottom: 6px; }
+.choice .ckind { font-size: 11px; color: #8b947f; margin-bottom: 6px; }
+.choice .cdesc { font-size: 12px; line-height: 1.4; color: #b6bda6; }
+
+/* pause menu */
+.tabs { display: flex; gap: 8px; margin: 10px 0 14px; }
+.tab { padding: 5px 16px; font-size: 13px; }
+.tab.active { background: #2e3830; border-color: #a8d8c8; }
+
+#active-slots { display: flex; gap: 10px; }
+.aslot {
+  flex: 1; min-height: 70px; background: #1b211c; border: 1px solid #4a5246; border-radius: 6px;
+  padding: 8px; cursor: pointer; text-align: center; font-size: 12px; color: #cfd6c2;
+}
+.aslot.selected { border-color: #a8d8c8; background: #24302a; }
+.aslot .akey { font-size: 10px; color: #8b947f; }
+.aslot .aname { margin-top: 4px; }
+
+#storage-slots { display: flex; gap: 10px; }
+.sslot {
+  flex: 1; min-height: 60px; background: #171c18; border: 1px dashed #3c443a; border-radius: 6px;
+  padding: 8px; cursor: pointer; text-align: center; font-size: 12px; color: #b6bda6;
+}
+.sslot:hover { border-color: #8fae94; }
+.sslot.empty { cursor: default; color: #4c5446; }
+
+.opt { display: block; font-size: 13px; line-height: 1.5; margin-bottom: 8px; cursor: pointer; }
+.opt input { margin-right: 6px; }
+
+/* death notice */
+#deathnotice {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  background: rgba(20, 4, 2, 0.55); pointer-events: none;
+  font-family: Georgia, serif; font-style: italic; font-size: 20px; color: #e0c8b8;
+  text-align: center; padding: 0 40px; text-shadow: 0 2px 6px #000;
+}
